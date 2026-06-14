@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>直 — 直感で分かるプログラミング言語</title>
+<meta name="description" content="日本語で書ける、エラーが日本語で説明してくれる、文章のように読めるプログラミング言語。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#e8e2d1;
+  --ink-dim:#9a9382;
+  --ink-faint:#605a4e;
+  --bg:#0a0b0e;
+  --bg-card:#13141a;
+  --bg-deeper:#06070a;
+  --accent:#d4a857;
+  --accent-soft:#8a6c34;
+  --line:rgba(212,168,87,.18);
+  --jp:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  --mono:"JetBrains Mono","SF Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--jp);
+  font-feature-settings:"palt";line-height:1.7;letter-spacing:.02em}
+body{min-height:100vh;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+
+.page{max-width:1080px;margin:0 auto;padding:80px 48px 120px}
+@media(max-width:720px){.page{padding:48px 24px 80px}}
+
+/* ── tag banner ── */
+.banner{font-family:var(--mono);font-size:11px;letter-spacing:.55em;
+  color:var(--accent);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:14px 0;text-align:center;margin-bottom:80px}
+.banner span{display:inline-block;width:6px;height:6px;background:var(--accent);
+  border-radius:50%;margin-right:14px;vertical-align:middle;
+  animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* ── HERO ── */
+.hero{margin-bottom:120px}
+.hero .tag{font-family:var(--mono);font-size:11px;letter-spacing:.4em;
+  color:var(--ink-dim);margin-bottom:24px;text-transform:uppercase}
+.hero h1{font-size:clamp(80px,12vw,180px);font-weight:800;line-height:.95;
+  letter-spacing:.04em;color:var(--ink)}
+.hero .pron{font-family:var(--mono);font-size:14px;letter-spacing:.5em;
+  color:var(--accent);margin-top:18px;text-transform:uppercase}
+.hero .sub{margin-top:42px;font-size:20px;color:var(--ink-dim);max-width:580px;line-height:1.7}
+.hero .sub em{font-style:normal;color:var(--accent)}
+
+/* ── Section ── */
+section{margin-bottom:110px}
+.sec-head{display:flex;align-items:baseline;gap:24px;margin-bottom:42px;
+  padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sec-head .num{font-family:var(--mono);color:var(--accent);font-size:13px;letter-spacing:.3em}
+.sec-head h2{font-size:30px;font-weight:700;letter-spacing:.06em}
+.sec-head .alt{margin-left:auto;font-family:var(--mono);font-size:11px;
+  letter-spacing:.3em;color:var(--ink-faint);text-transform:uppercase}
+
+/* ── code blocks ── */
+.code{background:var(--bg-deeper);border:1px solid var(--line);padding:22px 26px;
+  font-family:var(--mono);font-size:14px;line-height:1.95;color:var(--ink);
+  overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.code .c{color:var(--ink-faint)}
+.code .k{color:var(--accent)}
+.code .s{color:#9ab884}
+.code .n{color:#c7a877}
+
+/* ── comparison grid ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:760px){.compare{grid-template-columns:1fr}}
+.compare h4{font-size:11px;font-family:var(--mono);letter-spacing:.3em;
+  color:var(--ink-faint);margin-bottom:12px;text-transform:uppercase}
+
+/* ── feature cards ── */
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+@media(max-width:760px){.features{grid-template-columns:1fr}}
+.feat{background:var(--bg-card);border:1px solid var(--line);padding:26px 28px}
+.feat h3{font-size:20px;margin-bottom:8px;color:var(--ink)}
+.feat .lead{font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+  color:var(--ink-faint);text-transform:uppercase;margin-bottom:14px}
+.feat p{font-size:14px;color:var(--ink-dim);line-height:1.8}
+
+/* ── game gallery ── */
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:760px){.games{grid-template-columns:1fr}}
+.game{background:var(--bg-card);border:1px solid var(--line);padding:22px 24px}
+.game h3{font-size:18px;margin-bottom:6px}
+.game .lead{font-family:var(--mono);font-size:10px;letter-spacing:.3em;
+  color:var(--ink-faint);text-transform:uppercase;margin-bottom:14px}
+.game .cmd{font-family:var(--mono);font-size:12px;color:var(--accent);
+  background:var(--bg-deeper);padding:8px 10px;border:1px solid var(--line)}
+
+/* ── installation steps ── */
+.install ol{counter-reset:step;list-style:none}
+.install li{padding:14px 0 14px 56px;position:relative;border-top:1px solid var(--line);
+  font-size:15px;color:var(--ink)}
+.install li:last-child{border-bottom:1px solid var(--line)}
+.install li::before{counter-increment:step;content:counter(step,decimal-leading-zero);
+  position:absolute;left:0;top:14px;font-family:var(--mono);font-size:13px;
+  letter-spacing:.2em;color:var(--accent)}
+.install li code{font-family:var(--mono);font-size:13px;background:var(--bg-deeper);
+  padding:3px 8px;border:1px solid var(--line);color:var(--ink)}
+
+/* ── error showcase ── */
+.errcompare{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:760px){.errcompare{grid-template-columns:1fr}}
+.errcompare .label{font-family:var(--mono);font-size:11px;letter-spacing:.3em;
+  color:var(--ink-faint);margin-bottom:8px;text-transform:uppercase}
+.errcompare .good .label{color:var(--accent)}
+.err-py{background:var(--bg-deeper);border:1px solid var(--line);padding:18px;
+  font-family:var(--mono);font-size:12px;line-height:1.7;color:#c75555}
+.err-cho{background:var(--bg-deeper);border:1px solid var(--accent);padding:18px;
+  font-family:var(--mono);font-size:12px;line-height:1.7;color:#d4a857}
+.err-cho .hint{color:#79b894;margin-top:4px}
+
+/* ── footer ── */
+footer{border-top:1px solid var(--line);padding-top:32px;text-align:center;
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.45em}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="banner"><span></span>PROGRAMMING LANGUAGE — Choku v0.1</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="tag">A Language Built In a Day</div>
+  <h1>直</h1>
+  <div class="pron">CHOKU ── 直感で、分かる</div>
+  <p class="sub">
+    日本語で書ける、エラーも日本語で「<em>何が間違ってて、どう直すか</em>」を教えてくれる、
+    文章のように読めるプログラミング言語。<br><br>
+    Made by 向井地奏 in a day.
+  </p>
+</section>
+
+<!-- COMPARE -->
+<section>
+  <div class="sec-head">
+    <span class="num">01</span>
+    <h2>同じ処理を、3言語で。</h2>
+    <span class="alt">PYTHON / JS / CHOKU</span>
+  </div>
+
+<div class="compare">
+<div>
+<h4>Python</h4>
+<div class="code"><span class="c"># 18歳以上なら大人</span>
+age = 33
+<span class="k">if</span> age &gt;= 18:
+    <span class="k">print</span>(<span class="s">"adult"</span>)
+<span class="k">else</span>:
+    <span class="k">print</span>(<span class="s">"child"</span>)</div>
+</div>
+<div>
+<h4>直 (Choku)</h4>
+<div class="code"><span class="c"># 18歳以上なら大人</span>
+歳 = <span class="n">33</span>
+<span class="k">もし</span> 歳 が <span class="n">18</span> 以上 <span class="k">ならば</span>:
+    <span class="k">表示</span> <span class="s">"大人"</span>
+<span class="k">そうでなければ</span>:
+    <span class="k">表示</span> <span class="s">"子供"</span></div>
+</div>
+</div>
+</section>
+
+<!-- ERROR -->
+<section>
+  <div class="sec-head">
+    <span class="num">02</span>
+    <h2>エラーが優しい。</h2>
+    <span class="alt">USER-FRIENDLY ERRORS</span>
+  </div>
+
+<p style="margin-bottom:24px;color:var(--ink-dim);max-width:680px">
+存在しない変数を使ったとき、ふつうの言語は<em style="color:var(--accent);font-style:normal">起きたこと</em>
+だけを言う。Choku は<em style="color:var(--accent);font-style:normal">どう直すか</em>まで教えてくれる。
+</p>
+
+<div class="errcompare">
+  <div>
+    <div class="label">普通の言語</div>
+    <div class="err-py">NameError: name '苗字' is not defined</div>
+  </div>
+  <div class="good">
+    <div class="label">直 (Choku)</div>
+<div class="err-cho">✗ 3行目: '苗字' という名前は知りません
+<span class="hint">ヒント: 前のどこかで「苗字 = 何か」と書く必要があります</span></div>
+  </div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="sec-head">
+    <span class="num">03</span>
+    <h2>言語仕様</h2>
+    <span class="alt">FEATURES</span>
+  </div>
+
+<div class="features">
+  <div class="feat">
+    <div class="lead">DUAL LANGUAGE</div>
+    <h3>日本語 / 英語 どちらでも</h3>
+    <p>キーワードは日英バイリンガル。混在も OK。「if 歳 が 18 以上 then 表示 "大人"」も動く。</p>
+  </div>
+  <div class="feat">
+    <div class="lead">INDENT-BASED</div>
+    <h3>中括弧・セミコロン なし</h3>
+    <p>インデントだけでブロック構造。<code style="font-family:var(--mono);font-size:12px">{}</code>も<code style="font-family:var(--mono);font-size:12px">;</code>も不要。</p>
+  </div>
+  <div class="feat">
+    <div class="lead">FRIENDLY ERRORS</div>
+    <h3>エラーメッセージが日本語</h3>
+    <p>行番号、原因、ヒント、すべて日本語で。プログラミング学習者の最大の壁を取り除く。</p>
+  </div>
+  <div class="feat">
+    <div class="lead">BATTERIES INCLUDED</div>
+    <h3>標準ライブラリ完備</h3>
+    <p>乱数・時刻・ファイルI/O・JSON・リスト・辞書・文字列操作、全部入り。</p>
+  </div>
+  <div class="feat">
+    <div class="lead">CONTROL FLOW</div>
+    <h3>if / while / for / try-catch</h3>
+    <p>関数、再帰、エラー処理、モジュール import まで完備。「完全な」プログラミング言語。</p>
+  </div>
+  <div class="feat">
+    <div class="lead">ZERO DEPENDENCY</div>
+    <h3>Python 3.10+ のみで動く</h3>
+    <p>500行未満のシングルファイル実装。他ライブラリ不要。</p>
+  </div>
+</div>
+</section>
+
+<!-- DEMO -->
+<section>
+  <div class="sec-head">
+    <span class="num">04</span>
+    <h2>サンプル</h2>
+    <span class="alt">SHOWCASE CODE</span>
+  </div>
+
+<div class="code"><span class="c"># FizzBuzz</span>
+<span class="n">1</span> <span class="k">から</span> <span class="n">15</span> <span class="k">まで</span>:
+    <span class="k">もし</span> 数 % <span class="n">15</span> が <span class="n">0</span> <span class="k">ならば</span>:
+        <span class="k">表示</span> <span class="s">"FizzBuzz"</span>
+    <span class="k">そうでなくもし</span> 数 % <span class="n">3</span> が <span class="n">0</span> <span class="k">ならば</span>:
+        <span class="k">表示</span> <span class="s">"Fizz"</span>
+    <span class="k">そうでなくもし</span> 数 % <span class="n">5</span> が <span class="n">0</span> <span class="k">ならば</span>:
+        <span class="k">表示</span> <span class="s">"Buzz"</span>
+    <span class="k">そうでなければ</span>:
+        <span class="k">表示</span> 数</div>
+
+<br>
+
+<div class="code"><span class="c"># フィボナッチ — 関数定義と再帰</span>
+<span class="k">関数</span> フィボ(n):
+    <span class="k">もし</span> n が <span class="n">2</span> より小さい <span class="k">ならば</span>:
+        <span class="k">返す</span> n
+    <span class="k">返す</span> フィボ(n - <span class="n">1</span>) + フィボ(n - <span class="n">2</span>)
+
+<span class="n">0</span> <span class="k">から</span> <span class="n">10</span> <span class="k">まで</span>:
+    <span class="k">表示</span> フィボ(数)</div>
+
+<br>
+
+<div class="code"><span class="c"># 辞書とリスト操作</span>
+人 = {<span class="s">"名前"</span>: <span class="s">"奏"</span>, <span class="s">"歳"</span>: <span class="n">33</span>, <span class="s">"職業"</span>: <span class="s">"エンジニア"</span>}
+<span class="k">表示</span> 人[<span class="s">"名前"</span>] + <span class="s">"さんは"</span> + 文字列(人[<span class="s">"歳"</span>]) + <span class="s">"歳"</span>
+
+タスク = []
+追加(タスク, <span class="s">"設計"</span>)
+追加(タスク, <span class="s">"実装"</span>)
+追加(タスク, <span class="s">"テスト"</span>)
+
+<span class="k">for</span> t <span class="k">in</span> タスク:
+    <span class="k">表示</span> <span class="s">"・"</span> + t</div>
+</section>
+
+<!-- GAMES -->
+<section>
+  <div class="sec-head">
+    <span class="num">05</span>
+    <h2>こんなゲームが書ける。</h2>
+    <span class="alt">SAMPLE GAMES</span>
+  </div>
+
+<div class="games">
+  <div class="game">
+    <div class="lead">GUESS</div>
+    <h3>数当てゲーム</h3>
+    <p style="font-size:13px;color:var(--ink-dim);margin-bottom:14px;line-height:1.7">
+      1-100 のランダム数を当てる。大きい/小さいのヒント付き。</p>
+    <div class="cmd">choku run examples/number_guess.cho</div>
+  </div>
+  <div class="game">
+    <div class="lead">JANKEN</div>
+    <h3>じゃんけん</h3>
+    <p style="font-size:13px;color:var(--ink-dim);margin-bottom:14px;line-height:1.7">
+      ぐー / ちょき / ぱー。辞書で手の対応表を表現。</p>
+    <div class="cmd">choku run examples/janken.cho</div>
+  </div>
+  <div class="game">
+    <div class="lead">TIC-TAC-TOE</div>
+    <h3>三目並べ</h3>
+    <p style="font-size:13px;color:var(--ink-dim);margin-bottom:14px;line-height:1.7">
+      9マスの盤と勝利判定を 40 行で実装。</p>
+    <div class="cmd">choku run examples/tictactoe.cho</div>
+  </div>
+</div>
+</section>
+
+<!-- INSTALL -->
+<section class="install">
+  <div class="sec-head">
+    <span class="num">06</span>
+    <h2>インストール</h2>
+    <span class="alt">3 STEPS</span>
+  </div>
+<ol>
+  <li><code>git clone https://github.com/nazocatAI/choku.git</code></li>
+  <li><code>cd choku</code></li>
+  <li><code>ln -sf "$(pwd)/bin/choku" ~/.local/bin/choku</code></li>
+</ol>
+<p style="margin-top:32px;color:var(--ink-dim);font-size:14px">
+Python 3.10+ が必要です（標準ライブラリのみ・他依存なし）。<br>
+<code style="font-family:var(--mono);font-size:13px;background:var(--bg-deeper);padding:3px 8px;border:1px solid var(--line)">choku</code> で REPL、<code style="font-family:var(--mono);font-size:13px;background:var(--bg-deeper);padding:3px 8px;border:1px solid var(--line)">choku run file.cho</code> でファイル実行。
+</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  ◆ &nbsp; 直 &nbsp; · &nbsp; CHOKU &nbsp; · &nbsp;
+  <a href="https://github.com/nazocatAI/choku">GitHub</a>
+  &nbsp; · &nbsp; MIT License &nbsp; ◆
+</footer>
+
+</div>
+</body>
+</html>

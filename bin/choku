@@ -1,0 +1,7 @@
+#!/bin/bash
+# choku — 直 (Choku) プログラミング言語ランタイム
+# Usage:
+#   choku                          # REPL
+#   choku run program.cho          # ファイル実行
+#   choku '表示 "hi"'              # ワンライナー
+exec python3 "$(dirname "$(readlink -f "$0" 2>/dev/null || echo "$0")")/../choku.py" "$@"
